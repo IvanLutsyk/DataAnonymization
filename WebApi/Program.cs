@@ -5,6 +5,7 @@ using DataAnonymization.Application.UseCases;
 using DataAnonymization.Infrastructure.Persistence;
 using DataAnonymization.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 

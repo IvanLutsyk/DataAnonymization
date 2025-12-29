@@ -4,8 +4,6 @@ using DataAnonymization.Application.Strategies;
 using DataAnonymization.Infrastructure.Services;
 using DataAnonymization.Tests.Helpers;
 using FluentAssertions;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
 using Moq;
 using Npgsql;
 using Testcontainers.PostgreSql;
@@ -76,107 +74,107 @@ namespace DataAnonymization.Tests.Integration
 
             var sql = @"
                 CREATE TABLE ""Global_C_BankAccounts"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""IBAN"" VARCHAR(20)
                 );
 
                 CREATE TABLE ""Global_I_BankAccounts"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""IBAN"" VARCHAR(20)
                 );
 
                 CREATE TABLE ""Global_C_Organizations"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_I_Organizations"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_C_Contractors"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_I_Contractors"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_C_Nomenclatures"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_I_Nomenclatures"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_C_ConstructionObjects"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_I_ConstructionObjects"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_C_FixedAssets"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_I_FixedAssets"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_C_Divisions"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_I_Divisions"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_C_Staff"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_I_Staff"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
 
                 CREATE TABLE ""Global_I_InventoryStocks"" (
-                    id SERIAL PRIMARY KEY,
+                    ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
                     ""Customer_ID"" UUID NOT NULL,
                     ""Title"" VARCHAR(255)
                 );
-            ";
+    ";
 
             using var cmd = new NpgsqlCommand(sql, connection);
             await cmd.ExecuteNonQueryAsync();

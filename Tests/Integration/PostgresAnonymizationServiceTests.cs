@@ -3,8 +3,6 @@ using DataAnonymization.Application.Services;
 using DataAnonymization.Application.Strategies;
 using DataAnonymization.Infrastructure.Services;
 using FluentAssertions;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
 using Moq;
 using Npgsql;
 using Testcontainers.PostgreSql;
@@ -96,111 +94,111 @@ namespace DataAnonymization.Tests.Integration
         
         -- 1-2: Банковские счета
         CREATE TABLE IF NOT EXISTS ""Global_C_BankAccounts"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid для соответствия Guid
             ""Customer_ID"" UUID NOT NULL,
             ""IBAN"" VARCHAR(20)
         );
 
         CREATE TABLE IF NOT EXISTS ""Global_I_BankAccounts"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""IBAN"" VARCHAR(20)
         );
 
         -- 3-4: Организации
         CREATE TABLE IF NOT EXISTS ""Global_C_Organizations"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         CREATE TABLE IF NOT EXISTS ""Global_I_Organizations"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         -- 5-6: Контрагенты
         CREATE TABLE IF NOT EXISTS ""Global_C_Contractors"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         CREATE TABLE IF NOT EXISTS ""Global_I_Contractors"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         -- 7-8: Номенклатуры
         CREATE TABLE IF NOT EXISTS ""Global_C_Nomenclatures"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         CREATE TABLE IF NOT EXISTS ""Global_I_Nomenclatures"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         -- 9-10: Строительные объекты
         CREATE TABLE IF NOT EXISTS ""Global_C_ConstructionObjects"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         CREATE TABLE IF NOT EXISTS ""Global_I_ConstructionObjects"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         -- 11-12: Основные средства
         CREATE TABLE IF NOT EXISTS ""Global_C_FixedAssets"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         CREATE TABLE IF NOT EXISTS ""Global_I_FixedAssets"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         -- 13-14: Подразделения
         CREATE TABLE IF NOT EXISTS ""Global_C_Divisions"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         CREATE TABLE IF NOT EXISTS ""Global_I_Divisions"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         -- 15-16: Сотрудники
         CREATE TABLE IF NOT EXISTS ""Global_C_Staff"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         CREATE TABLE IF NOT EXISTS ""Global_I_Staff"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );
 
         -- 17: Складские запасы
         CREATE TABLE IF NOT EXISTS ""Global_I_InventoryStocks"" (
-            id SERIAL PRIMARY KEY,
+            ""ID"" uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,  -- Изменено на uuid
             ""Customer_ID"" UUID NOT NULL,
             ""Title"" VARCHAR(255)
         );

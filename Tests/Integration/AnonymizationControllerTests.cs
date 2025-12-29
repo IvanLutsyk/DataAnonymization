@@ -3,9 +3,7 @@ using DataAnonymization.Application.UseCases;
 using DataAnonymization.WebApi.Controllers;
 using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
 using Moq;
-using Npgsql;
 using Xunit;
 
 namespace DataAnonymization.Tests.Integration
